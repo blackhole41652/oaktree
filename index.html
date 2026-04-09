@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oaktree LLC | Enterprise IT Solutions & Software Development</title>
+    <meta name="description" content="Oaktree LLC - Georgian IT company specializing in enterprise software development, cloud infrastructure, and digital transformation for international B2B clients.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tech: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        cyber: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            200: '#a5f3fc',
+                            300: '#67e8f9',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        },
+                        dark: {
+                            900: '#020617',
+                            800: '#0f172a',
+                            700: '#1e293b',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'scan': 'scan 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #22c55e, 0 0 10px #22c55e' },
+                            '100%': { boxShadow: '0 0 20px #22c55e, 0 0 30px #22c55e' },
+                        },
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Tech Grid Background */
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(34, 197, 94, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 197, 94, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Code-like styling */
+        .code-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Terminal styling */
+        .terminal {
+            background: #0a0a0a;
+            border: 1px solid #22c55e;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+        }
+        
+        .terminal-header {
+            background: #1a1a1a;
+            border-bottom: 1px solid #333;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        /* Glow effects */
+        .glow-green {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+        }
+        
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        
+        /* Gradient text */
+        .gradient-tech {
+            background: linear-gradient(135deg, #22c55e 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Hero gradient */
+        .hero-tech {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #064e3b 100%);
+        }
+        
+        /* Glass card */
+        .glass-tech {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+        
+        /* Feature card hover */
+        .feature-card-tech {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .feature-card-tech:hover {
+            transform: translateY(-8px);
+            border-color: #22c55e;
+            box-shadow: 0 20px 40px -10px rgba(34, 197, 94, 0.2);
+        }
+        
+        /* Blinking cursor */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        
+        /* Scan line effect */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #22c55e, transparent);
+            animation: scan 3s linear infinite;
+            opacity: 0.5;
+        }
+        
+        /* Binary rain effect placeholder */
+        .binary-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .binary-bg::before {
+            content: '10101010 01010101 11001100 00110011';
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: rgba(34, 197, 94, 0.05);
+            white-space: pre;
+            line-height: 1.5;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+        
+        /* Circuit pattern */
+        .circuit-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* FAQ accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq-content.active {
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* Scroll reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Pricing card */
+        .pricing-card-tech {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+        
+        .pricing-card-tech:hover {
+            transform: translateY(-4px);
+            border-color: #22c55e;
+        }
+        
+        .pricing-card-tech.featured {
+            border: 2px solid #22c55e;
+            position: relative;
+        }
+        
+        .pricing-card-tech.featured::before {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #22c55e;
+            color: #020617;
+            padding: 4px 16px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+        
+        /* Job card */
+        .job-card-tech {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+        
+        .job-card-tech:hover {
+            border-color: #22c55e;
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.15);
+        }
+        
+        /* Button styles */
+        .btn-tech {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            transition: all 0.3s ease;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .btn-tech:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(34, 197, 94, 0.5);
+        }
+        
+        .btn-outline-tech {
+            border: 2px solid #22c55e;
+            color: #22c55e;
+            transition: all 0.3s ease;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .btn-outline-tech:hover {
+            background: #22c55e;
+            color: #020617;
+        }
+        
+        /* Status indicator */
+        .status-online {
+            animation: pulse-green 2s infinite;
+        }
+        
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-dark-900 text-white tech-grid">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-900/90 backdrop-blur-lg border-b border-tech-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-tech-500 rounded flex items-center justify-center glow-green">
+                        <i data-lucide="tree-pine" class="w-6 h-6 text-dark-900"></i>
+                    </div>
+                    <div>
+                        <span class="font-mono font-bold text-xl tracking-tight">OAKTREE</span>
+                        <span class="text-tech-400 text-xs font-mono ml-1">.LLC</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="font-mono text-sm text-gray-400 hover:text-tech-400 transition-colors">[services]</a>
+                    <a href="#stack" class="font-mono text-sm text-gray-400 hover:text-tech-400 transition-colors">[tech_stack]</a>
+                    <a href="#testimonials" class="font-mono text-sm text-gray-400 hover:text-tech-400 transition-colors">[testimonials]</a>
+                    <a href="#careers" class="font-mono text-sm text-gray-400 hover:text-tech-400 transition-colors">[careers]</a>
+                    <a href="#faq" class="font-mono text-sm text-gray-400 hover:text-tech-400 transition-colors">[faq]</a>
+                </div>
+                
+                <!-- CTA -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden sm:inline-flex btn-tech text-dark-900 px-5 py-2 rounded font-mono text-sm font-semibold">
+                        &gt;_ init_project
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded border border-tech-500/30 hover:border-tech-500">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-t border-tech-500/20">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#services" class="block py-2 font-mono text-gray-400">[services]</a>
+                <a href="#stack" class="block py-2 font-mono text-gray-400">[tech_stack]</a>
+                <a href="#testimonials" class="block py-2 font-mono text-gray-400">[testimonials]</a>
+                <a href="#careers" class="block py-2 font-mono text-gray-400">[careers]</a>
+                <a href="#faq" class="block py-2 font-mono text-gray-400">[faq]</a>
+                <a href="#contact" class="block btn-tech text-dark-900 px-5 py-2 rounded font-mono text-sm font-semibold text-center mt-4">
+                    &gt;_ init_project
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-tech min-h-screen flex items-center pt-16 relative overflow-hidden circuit-pattern">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-tech-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-cyber-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+            <div class="scan-line"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div>
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded bg-dark-800 border border-tech-500/30 mb-6">
+                        <span class="w-2 h-2 bg-tech-500 rounded-full status-online"></span>
+                        <span class="font-mono text-tech-400 text-sm">STATUS: OPERATIONAL</span>
+                        <span class="text-gray-600">|</span>
+                        <span class="font-mono text-cyber-400 text-xs">HIRING: SOFTWARE_DEV</span>
+                    </div>
+                    
+                    <!-- Main Headline -->
+                    <div class="mb-6">
+                        <p class="font-mono text-tech-500 text-sm mb-2">// Enterprise Software Solutions</p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+                            Building <span class="gradient-tech">Digital</span><br>
+                            Infrastructure
+                        </h1>
+                        <p class="font-mono text-gray-400 text-lg">
+                            <span class="text-tech-500">$</span> oaktree.deploy --target=global --scale=enterprise
+                        </p>
+                    </div>
+                    
+                    <p class="text-gray-400 text-lg mb-8 max-w-xl leading-relaxed">
+                        Oaktree LLC delivers end-to-end software development, cloud infrastructure, and digital transformation solutions for international B2B clients from our base in Georgia.
+                    </p>
+                    
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="btn-tech text-dark-900 px-8 py-4 rounded font-mono font-semibold inline-flex items-center gap-2">
+                            &gt;_ start_project
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#services" class="btn-outline-tech px-8 py-4 rounded font-mono font-semibold inline-flex items-center gap-2">
+                            $ view_services
+                        </a>
+                    </div>
+                    
+                    <!-- Company Info -->
+                    <div class="mt-10 pt-6 border-t border-tech-500/20">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
+                            <div>
+                                <span class="text-gray-500">REG_ID</span>
+                                <p class="text-tech-400">431188083</p>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">LOCATION</span>
+                                <p class="text-tech-400">Telavi, GE</p>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">ENTITY</span>
+                                <p class="text-tech-400">LLC</p>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">SINCE</span>
+                                <p class="text-tech-400">2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Terminal -->
+                <div class="hidden lg:block">
+                    <div class="terminal rounded-lg overflow-hidden animate-float">
+                        <div class="terminal-header px-4 py-3 flex items-center gap-2">
+                            <div class="terminal-dot bg-red-500"></div>
+                            <div class="terminal-dot bg-yellow-500"></div>
+                            <div class="terminal-dot bg-green-500"></div>
+                            <span class="ml-4 font-mono text-xs text-gray-500">oaktree@production:~</span>
+                        </div>
+                        <div class="p-6 font-mono text-sm space-y-3">
+                            <div class="text-gray-400">
+                                <span class="text-tech-500">$</span> oaktree.status
+                            </div>
+                            <div class="text-tech-400">
+                                ✓ Systems operational<br>
+                                ✓ 99.9% uptime (30d)<br>
+                                ✓ 50+ deployments
+                            </div>
+                            <div class="text-gray-400">
+                                <span class="text-tech-500">$</span> oaktree.metrics
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div class="bg-dark-800 rounded p-3 border border-tech-500/20">
+                                    <span class="text-gray-500">PROJECTS</span>
+                                    <p class="text-2xl text-tech-400 font-bold">50+</p>
+                                </div>
+                                <div class="bg-dark-800 rounded p-3 border border-cyber-500/20">
+                                    <span class="text-gray-500">UPTIME</span>
+                                    <p class="text-2xl text-cyber-400 font-bold">99.9%</p>
+                                </div>
+                                <div class="bg-dark-800 rounded p-3 border border-purple-500/20">
+                                    <span class="text-gray-500">SATISFACTION</span>
+                                    <p class="text-2xl text-purple-400 font-bold">99%</p>
+                                </div>
+                                <div class="bg-dark-800 rounded p-3 border border-orange-500/20">
+                                    <span class="text-gray-500">SUPPORT</span>
+                                    <p class="text-2xl text-orange-400 font-bold">24/7</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-400">
+                                <span class="text-tech-500">$</span> _<span class="cursor-blink text-tech-500">|</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <p class="font-mono text-tech-500 text-sm mb-2">// Our Services</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Technical <span class="gradient-tech">Capabilities</span>
+                </h2>
+                <p class="text-gray-400">
+                    End-to-end software development and infrastructure solutions for enterprise clients.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="feature-card-tech glass-tech rounded-lg p-6 scroll-reveal">
+                    <div class="w-12 h-12 bg-tech-500/20 rounded flex items-center justify-center mb-4 border border-tech-500/30">
+                        <i data-lucide="code-2" class="w-6 h-6 text-tech-400"></i>
+                    </div>
+                    <h3 class="font-mono font-bold text-lg mb-2">Software Development</h3>
+                    <p class="text-gray-400 text-sm">
+                        Custom applications, APIs, and microservices built with modern frameworks and best practices.
+                    </p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="feature-card-tech glass-tech rounded-lg p-6 scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-cyber-500/20 rounded flex items-center justify-center mb-4 border border-cyber-500/30">
+                        <i data-lucide="cloud" class="w-6 h-6 text-cyber-400"></i>
+                    </div>
+                    <h3 class="font-mono font-bold text-lg mb-2">Cloud Infrastructure</h3>
+                    <p class="text-gray-400 text-sm">
+                        AWS, GCP, Azure deployment with auto-scaling, monitoring, and cost optimization.
+                    </p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="feature-card-tech glass-tech rounded-lg p-6 scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded flex items-center justify-center mb-4 border border-purple-500/30">
+                        <i data-lucide="git-branch" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="font-mono font-bold text-lg mb-2">DevOps & CI/CD</h3>
+                    <p class="text-gray-400 text-sm">
+                        Automated pipelines, containerization, and infrastructure as code for rapid deployment.
+                    </p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="feature-card-tech glass-tech rounded-lg p-6 scroll-reveal" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded flex items-center justify-center mb-4 border border-orange-500/30">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-orange-400"></i>
+                    </div>
+                    <h3 class="font-mono font-bold text-lg mb-2">Security & Compliance</h3>
+                    <p class="text-gray-400 text-sm">
+                        Security audits, penetration testing, and compliance implementation for enterprise standards.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack" class="py-24 bg-dark-800/50 border-y border-tech-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <p class="font-mono text-tech-500 text-sm mb-2">// Technologies</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Our <span class="gradient-tech">Stack</span>
+                </h2>
+                <p class="text-gray-400">
+                    Modern, battle-tested technologies for scalable solutions.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 scroll-reveal">
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-tech-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-tech-400 font-bold">JS</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">JavaScript</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-cyber-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-cyber-400 font-bold">TS</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">TypeScript</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-purple-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-purple-400 font-bold">GO</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">Go</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-orange-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-orange-400 font-bold">RS</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">Rust</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-blue-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-blue-400 font-bold">PY</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">Python</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-red-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-red-400 font-bold">K8s</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">Kubernetes</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-cyan-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-cyan-400 font-bold">DK</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">Docker</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-yellow-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-yellow-400 font-bold">AWS</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">AWS</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-green-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-green-400 font-bold">TF</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">Terraform</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-pink-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-pink-400 font-bold">PG</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">PostgreSQL</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-indigo-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-indigo-400 font-bold">RD</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">Redis</span>
+                </div>
+                <div class="glass-tech rounded-lg p-4 text-center hover:border-tech-500/50 transition-colors">
+                    <div class="w-10 h-10 mx-auto mb-2 bg-teal-500/20 rounded flex items-center justify-center">
+                        <span class="font-mono text-teal-400 font-bold">MQ</span>
+                    </div>
+                    <span class="font-mono text-xs text-gray-400">RabbitMQ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <p class="font-mono text-tech-500 text-sm mb-2">// Client Feedback</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    System <span class="gradient-tech">Logs</span>
+                </h2>
+                <p class="text-gray-400">
+                    What our clients say about working with us.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="glass-tech rounded-lg p-6 scroll-reveal">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="terminal" class="w-4 h-4 text-tech-400"></i>
+                        <span class="font-mono text-xs text-gray-500">client_001.log</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 text-sm leading-relaxed">
+                        "Oaktree delivered our platform migration ahead of schedule. Their technical expertise and attention to detail exceeded expectations."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-tech-500/20">
+                        <div class="w-10 h-10 bg-tech-500/20 rounded flex items-center justify-center">
+                            <span class="font-mono text-tech-400 text-sm font-bold">MW</span>
+                        </div>
+                        <div>
+                            <div class="font-mono text-sm">Marcus Weber</div>
+                            <div class="font-mono text-xs text-gray-500">CTO, TechCorp GmbH</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="glass-tech rounded-lg p-6 scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="terminal" class="w-4 h-4 text-cyber-400"></i>
+                        <span class="font-mono text-xs text-gray-500">client_002.log</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 text-sm leading-relaxed">
+                        "The CI/CD pipeline they built reduced our deployment time by 80%. Professional team with deep DevOps knowledge."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-cyber-500/20">
+                        <div class="w-10 h-10 bg-cyber-500/20 rounded flex items-center justify-center">
+                            <span class="font-mono text-cyber-400 text-sm font-bold">SL</span>
+                        </div>
+                        <div>
+                            <div class="font-mono text-sm">Sarah Liu</div>
+                            <div class="font-mono text-xs text-gray-500">VP Engineering, DataFlow</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="glass-tech rounded-lg p-6 scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="terminal" class="w-4 h-4 text-purple-400"></i>
+                        <span class="font-mono text-xs text-gray-500">client_003.log</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 text-sm leading-relaxed">
+                        "Reliable partner for our cloud infrastructure. Their 24/7 support and proactive monitoring gives us peace of mind."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-purple-500/20">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded flex items-center justify-center">
+                            <span class="font-mono text-purple-400 text-sm font-bold">AK</span>
+                        </div>
+                        <div>
+                            <div class="font-mono text-sm">Alex Kovacs</div>
+                            <div class="font-mono text-xs text-gray-500">Founder, StartupX</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-24 bg-dark-800/50 border-y border-tech-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <p class="font-mono text-tech-500 text-sm mb-2">// Pricing Models</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Engagement <span class="gradient-tech">Options</span>
+                </h2>
+                <p class="text-gray-400">
+                    Flexible pricing tailored to your project requirements.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Project Based -->
+                <div class="pricing-card-tech glass-tech rounded-lg p-6 scroll-reveal">
+                    <div class="mb-6">
+                        <p class="font-mono text-xs text-gray-500 mb-1">// fixed_scope</p>
+                        <h3 class="font-mono font-bold text-xl mb-2">Project Based</h3>
+                        <p class="text-gray-400 text-sm">Fixed timeline & deliverables</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold gradient-tech">Custom</span>
+                        <p class="text-gray-500 text-sm font-mono mt-1">Quote based on scope</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Detailed requirements analysis
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Fixed budget & timeline
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Milestone payments
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            30-day warranty
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 px-4 rounded border border-tech-500/30 text-tech-400 font-mono text-sm text-center hover:bg-tech-500/10 transition-colors">
+                        $ request_quote
+                    </a>
+                </div>
+                
+                <!-- Retainer -->
+                <div class="pricing-card-tech featured glass-tech rounded-lg p-6 scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="mb-6">
+                        <p class="font-mono text-xs text-gray-500 mb-1">// ongoing_dev</p>
+                        <h3 class="font-mono font-bold text-xl mb-2">Monthly Retainer</h3>
+                        <p class="text-gray-400 text-sm">Dedicated development hours</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold gradient-tech">Monthly</span>
+                        <p class="text-gray-500 text-sm font-mono mt-1">Flexible hour packages</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Dedicated team access
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Priority support
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Regular maintenance
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Monthly reporting
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 px-4 rounded btn-tech text-dark-900 font-mono text-sm text-center font-semibold">
+                        $ get_started
+                    </a>
+                </div>
+                
+                <!-- Enterprise -->
+                <div class="pricing-card-tech glass-tech rounded-lg p-6 scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="mb-6">
+                        <p class="font-mono text-xs text-gray-500 mb-1">// enterprise</p>
+                        <h3 class="font-mono font-bold text-xl mb-2">Enterprise</h3>
+                        <p class="text-gray-400 text-sm">Full-scale solutions</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold gradient-tech">Custom</span>
+                        <p class="text-gray-500 text-sm font-mono mt-1">Tailored engagement</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            End-to-end solution design
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            Dedicated project manager
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            SLA guarantees
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-tech-400"></i>
+                            On-site consultation
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 px-4 rounded border border-tech-500/30 text-tech-400 font-mono text-sm text-center hover:bg-tech-500/10 transition-colors">
+                        $ contact_sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Opening Section -->
+    <section id="careers" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="scroll-reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-tech-500/10 border border-tech-500/30 mb-4">
+                        <span class="w-2 h-2 bg-tech-500 rounded-full animate-pulse"></span>
+                        <span class="font-mono text-tech-400 text-xs">NOW HIRING</span>
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                        Join the <span class="gradient-tech">Team</span>
+                    </h2>
+                    
+                    <p class="text-gray-400 mb-6">
+                        We're building the future of digital infrastructure. Join Oaktree LLC and work on challenging projects for international clients.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-tech-500/20 rounded flex items-center justify-center">
+                                <i data-lucide="code" class="w-4 h-4 text-tech-400"></i>
+                            </div>
+                            <span class="text-gray-300 text-sm">Work with modern tech stack</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-cyber-500/20 rounded flex items-center justify-center">
+                                <i data-lucide="globe" class="w-4 h-4 text-cyber-400"></i>
+                            </div>
+                            <span class="text-gray-300 text-sm">Remote-friendly environment</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-purple-500/20 rounded flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-4 h-4 text-purple-400"></i>
+                            </div>
+                            <span class="text-gray-300 text-sm">Professional growth opportunities</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-orange-500/20 rounded flex items-center justify-center">
+                                <i data-lucide="dollar-sign" class="w-4 h-4 text-orange-400"></i>
+                            </div>
+                            <span class="text-gray-300 text-sm">Competitive compensation</span>
+                        </div>
+                    </div>
+                    
+                    <a href="mailto:Info@Oaktree.dev?subject=Software Developer Application" class="inline-flex items-center gap-2 btn-tech text-dark-900 px-6 py-3 rounded font-mono font-semibold">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        $ apply_now
+                    </a>
+                </div>
+                
+                <!-- Right Content - Job Card -->
+                <div class="scroll-reveal">
+                    <div class="job-card-tech glass-tech rounded-lg p-6">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <p class="font-mono text-xs text-gray-500 mb-1">// position</p>
+                                <h3 class="font-mono font-bold text-2xl mb-1">Software Developer</h3>
+                                <p class="text-gray-400 text-sm">Full-time • Remote • Georgia</p>
+                            </div>
+                            <span class="px-3 py-1 rounded bg-tech-500/20 text-tech-400 text-xs font-mono border border-tech-500/30">OPEN</span>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-mono text-sm text-tech-400 mb-3 flex items-center gap-2">
+                                    <i data-lucide="list-checks" class="w-4 h-4"></i>
+                                    Requirements
+                                </h4>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tech-500 mt-1">&gt;</span>
+                                        <span>3+ years with JavaScript/TypeScript, Python, or Go</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tech-500 mt-1">&gt;</span>
+                                        <span>Experience with cloud platforms (AWS, GCP, Azure)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tech-500 mt-1">&gt;</span>
+                                        <span>Knowledge of Docker, Kubernetes, CI/CD</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tech-500 mt-1">&gt;</span>
+                                        <span>Understanding of microservices architecture</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-mono text-sm text-cyber-400 mb-3 flex items-center gap-2">
+                                    <i data-lucide="gift" class="w-4 h-4"></i>
+                                    Benefits
+                                </h4>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cyber-500 mt-1">&gt;</span>
+                                        <span>Competitive salary (GEL/USD)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cyber-500 mt-1">&gt;</span>
+                                        <span>Flexible working hours</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cyber-500 mt-1">&gt;</span>
+                                        <span>Learning & conference budget</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cyber-500 mt-1">&gt;</span>
+                                        <span>Paid time off & holidays</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-tech-500/20">
+                                <p class="text-gray-500 text-sm mb-2 font-mono">// send application to</p>
+                                <a href="mailto:Info@Oaktree.dev?subject=Software Developer Application" class="text-tech-400 hover:text-tech-300 font-mono text-sm">
+                                    Info@Oaktree.dev
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-dark-800/50 border-y border-tech-500/10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-reveal">
+                <p class="font-mono text-tech-500 text-sm mb-2">// Support</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    FAQ <span class="gradient-tech">Documentation</span>
+                </h2>
+                <p class="text-gray-400">
+                    Common questions about working with us.
+                </p>
+            </div>
+            
+            <div class="space-y-3 scroll-reveal">
+                <!-- FAQ 1 -->
+                <div class="faq-item glass-tech rounded-lg border border-tech-500/20 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left">
+                        <span class="font-mono text-sm">What types of clients do you work with?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-tech-400"></i>
+                    </button>
+                    <div class="faq-content px-5">
+                        <p class="text-gray-400 text-sm pb-4">
+                            We exclusively serve international B2B clients, primarily in the EU and global markets. Our focus is on businesses requiring enterprise-grade software solutions and cloud infrastructure.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="faq-item glass-tech rounded-lg border border-tech-500/20 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left">
+                        <span class="font-mono text-sm">What is your development process?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-tech-400"></i>
+                    </button>
+                    <div class="faq-content px-5">
+                        <p class="text-gray-400 text-sm pb-4">
+                            We follow agile methodology with clear milestones. Process includes discovery, planning, development, testing, deployment, and ongoing support — ensuring transparency at every stage.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="faq-item glass-tech rounded-lg border border-tech-500/20 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left">
+                        <span class="font-mono text-sm">Do you provide ongoing support?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-tech-400"></i>
+                    </button>
+                    <div class="faq-content px-5">
+                        <p class="text-gray-400 text-sm pb-4">
+                            Yes, we offer comprehensive support including 24/7 monitoring, regular updates, security patches, and performance optimization to ensure your systems run smoothly.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="faq-item glass-tech rounded-lg border border-tech-500/20 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left">
+                        <span class="font-mono text-sm">What technologies do you specialize in?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-tech-400"></i>
+                    </button>
+                    <div class="faq-content px-5">
+                        <p class="text-gray-400 text-sm pb-4">
+                            Our stack includes JavaScript/TypeScript, Python, Go, Rust, Node.js, React, AWS/GCP/Azure, Kubernetes, Docker, Terraform, and various databases (PostgreSQL, Redis, MongoDB).
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="faq-item glass-tech rounded-lg border border-tech-500/20 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left">
+                        <span class="font-mono text-sm">How do you handle project pricing?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-tech-400"></i>
+                    </button>
+                    <div class="faq-content px-5">
+                        <p class="text-gray-400 text-sm pb-4">
+                            We provide detailed proposals with transparent pricing based on scope. Options include fixed-price projects, monthly retainers, and custom enterprise engagements.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center scroll-reveal">
+            <p class="font-mono text-tech-500 text-sm mb-2">// Contact</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                Ready to <span class="gradient-tech">Deploy</span>?
+            </h2>
+            <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+                Let's discuss how Oaktree LLC can help build your next digital solution.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="mailto:Info@Oaktree.dev" class="btn-tech text-dark-900 px-8 py-4 rounded font-mono font-semibold inline-flex items-center justify-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    $ send_email
+                </a>
+                <a href="mailto:Info@Oaktree.dev?subject=Project Inquiry" class="btn-outline-tech px-8 py-4 rounded font-mono font-semibold inline-flex items-center justify-center gap-2">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    $ start_project
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-tech-500/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-tech-500 rounded flex items-center justify-center">
+                            <i data-lucide="tree-pine" class="w-5 h-5 text-dark-900"></i>
+                        </div>
+                        <span class="font-mono font-bold text-lg">OAKTREE<span class="text-tech-400">.LLC</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm mb-4 max-w-md">
+                        Georgian IT company delivering enterprise software development and cloud infrastructure solutions.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://linkedin.com" class="w-8 h-8 bg-dark-800 rounded flex items-center justify-center border border-tech-500/20 hover:border-tech-500 transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-gray-400"></i>
+                        </a>
+                        <a href="mailto:Info@Oaktree.dev" class="w-8 h-8 bg-dark-800 rounded flex items-center justify-center border border-tech-500/20 hover:border-tech-500 transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4 text-gray-400"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Links -->
+                <div>
+                    <h4 class="font-mono text-sm text-gray-400 mb-3">// navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-500 hover:text-tech-400 text-sm transition-colors">[services]</a></li>
+                        <li><a href="#stack" class="text-gray-500 hover:text-tech-400 text-sm transition-colors">[tech_stack]</a></li>
+                        <li><a href="#careers" class="text-gray-500 hover:text-tech-400 text-sm transition-colors">[careers]</a></li>
+                        <li><a href="#faq" class="text-gray-500 hover:text-tech-400 text-sm transition-colors">[faq]</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-mono text-sm text-gray-400 mb-3">// contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-gray-500">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <a href="mailto:Info@Oaktree.dev" class="hover:text-tech-400 transition-colors">Info@Oaktree.dev</a>
+                        </li>
+                        <li class="flex items-start gap-2 text-gray-500">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-0.5"></i>
+                            <span>Telavi District<br>Village Ruispiri, Georgia</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-500">
+                            <i data-lucide="hash" class="w-4 h-4"></i>
+                            <span>ID: 431188083</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-6 border-t border-tech-500/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-600 text-xs font-mono">
+                    © 2026 Oaktree LLC. All rights reserved.
+                </p>
+                <p class="text-gray-600 text-xs font-mono">
+                    Registered: 27/03/2026
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const content = item.querySelector('.faq-content');
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-content').classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+                content.classList.toggle('active');
+            });
+        });
+        
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'shadow-tech-500/5');
+            } else {
+                nav.classList.remove('shadow-lg', 'shadow-tech-500/5');
+            }
+        });
+    </script>
+</body>
+</html>
